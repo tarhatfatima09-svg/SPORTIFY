@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sportify</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="admin-layout-body bg-admin-dashboard">
+
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+        <a href="/index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+        <span class="sidebar-role-tag">Admin Portal</span>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html" class="active">📊 Dashboard</a>
+        <a href="/admin/tournaments.html">🏆 Tournaments</a>
+        <a href="/admin/registrations.html">📝 Team Registrations</a>
+        <a href="/admin/teams.html">👥 Teams &amp; Players</a>
+        <a href="/admin/referees.html">🧑‍⚖️ Referees</a>
+        <a href="/admin/matches.html">📅 Matches &amp; Fixtures</a>
+        <a href="/admin/athletes.html">🧍 Athlete Availability &amp; Conflicts</a>
+        <a href="/admin/recovery.html">🛠 Tournament Recovery Simulator</a>
+        <a href="/admin/scores.html">🎯 Scores &amp; Results</a>
+        <a href="/admin/rankings.html">🥇 Rankings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="/index.html" class="sidebar-public-link">↗ View Public Website</a>
+        <button type="button" class="primary-btn sidebar-logout-btn" onclick="adminLogout()">Logout ↗</button>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="nav-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <div>
+                <span class="eyebrow">ADMINISTRATION</span>
+                <h1>Admin Dashboard</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="user-pill" id="adminUsernameBadge">admin</span>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <section class="kpi-grid kpi-grid-admin">
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Total Tournaments</span><span>🏆</span></div>
+                <div class="stat-card-value" id="sumTournaments">0</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Approved Teams</span><span>👥</span></div>
+                <div class="stat-card-value" id="sumApprovedTeams">0</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Pending Approvals</span><span>⏳</span></div>
+                <div class="stat-card-value" id="sumPendingRegs">0</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Total Referees</span><span>🧑‍⚖️</span></div>
+                <div class="stat-card-value" id="sumReferees">0</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Total Matches</span><span>📋</span></div>
+                <div class="stat-card-value" id="sumTotalMatches">0</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Upcoming Matches</span><span>📅</span></div>
+                <div class="stat-card-value" id="sumUpcomingMatches">0</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-card-top"><span class="stat-card-label">Completed Matches</span><span>✅</span></div>
+                <div class="stat-card-value" id="sumCompletedMatches">0</div>
+            </article>
+        </section>
+
+        <section class="analytics-grid">
+            <article class="analytics-panel">
+                <div class="analytics-panel-header">
+                    <h3>Recent Registrations</h3>
+                    <a href="/admin/registrations.html">Review →</a>
+                </div>
+                <div class="feed-list" id="dashRecentRegs"><p class="empty-note">Loading...</p></div>
+            </article>
+
+            <article class="analytics-panel">
+                <div class="analytics-panel-header">
+                    <h3>Upcoming Matches</h3>
+                    <a href="/admin/matches.html">Schedule →</a>
+                </div>
+                <div class="feed-list" id="dashUpcomingMatches"><p class="empty-note">Loading...</p></div>
+            </article>
+
+            <article class="analytics-panel">
+                <div class="analytics-panel-header">
+                    <h3>Recently Submitted Results</h3>
+                    <a href="/admin/scores.html">All scores →</a>
+                </div>
+                <div class="feed-list" id="dashRecentResults"><p class="empty-note">Loading...</p></div>
+            </article>
+        </section>
+    </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/adminAuth.js"></script>
+<script src="/js/admin/dashboard.js"></script>
+</body>
+</html>

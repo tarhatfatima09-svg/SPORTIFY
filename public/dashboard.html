@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Sportify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-icon">S.</span> Sportify
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="teams.html">Teams</a>
+        <a href="players.html">Players</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="scores.html">Scores</a>
+        <a href="rankings.html">Rankings</a>
+    </nav>
+
+    <div class="nav-actions">
+        <span class="user-pill" id="navUserName">Organizer</span>
+        <button class="primary-btn nav-logout-btn" onclick="logout()">Logout ↗</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+</header>
+
+<main class="section">
+
+    <section class="page-hero hero-bg-dashboard">
+        <div class="page-hero-content">
+            <span class="eyebrow">SPORTIFY CONTROL PANEL</span>
+            <h1>Welcome back, <span id="userName">Organizer</span>.</h1>
+            <p>Monitor live tournament metrics, upcoming stadium fixtures, recent match results, and manage every module from one place.</p>
+        </div>
+    </section>
+
+    <!-- LIVE KPI ANALYTICS -->
+    <section class="kpi-grid" aria-label="Live tournament statistics">
+        <article class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-card-label">Tournaments</span>
+                <span class="stat-card-icon">🏆</span>
+            </div>
+            <div class="stat-card-value" id="statTournaments">0</div>
+            <p class="stat-card-sub" id="statTournamentsSub">Loading database...</p>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-card-label">Registered Teams</span>
+                <span class="stat-card-icon">👥</span>
+            </div>
+            <div class="stat-card-value" id="statTeams">0</div>
+            <p class="stat-card-sub" id="statTeamsSub">Loading database...</p>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-card-label">Active Players</span>
+                <span class="stat-card-icon">🏃</span>
+            </div>
+            <div class="stat-card-value" id="statPlayers">0</div>
+            <p class="stat-card-sub" id="statPlayersSub">Loading database...</p>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-card-label">Total Matches</span>
+                <span class="stat-card-icon">📅</span>
+            </div>
+            <div class="stat-card-value" id="statMatches">0</div>
+            <p class="stat-card-sub" id="statMatchesSub">Loading database...</p>
+        </article>
+    </section>
+
+    <!-- LIVE ANALYTICS PANELS -->
+    <section class="analytics-grid">
+        <article class="analytics-panel">
+            <div class="analytics-panel-header">
+                <h3>Tournaments by Sport</h3>
+                <a href="tournaments.html">View all →</a>
+            </div>
+            <div class="analytics-bars" id="sportBreakdown">
+                <p class="empty-note">Loading analytics...</p>
+            </div>
+        </article>
+
+        <article class="analytics-panel">
+            <div class="analytics-panel-header">
+                <h3>Upcoming Fixtures</h3>
+                <a href="fixtures.html">Schedule →</a>
+            </div>
+            <div class="feed-list" id="upcomingMatchesList">
+                <p class="empty-note">Loading fixtures...</p>
+            </div>
+        </article>
+
+        <article class="analytics-panel">
+            <div class="analytics-panel-header">
+                <h3>Recent Match Results</h3>
+                <a href="scores.html">All scores →</a>
+            </div>
+            <div class="feed-list" id="recentResultsList">
+                <p class="empty-note">Loading results...</p>
+            </div>
+        </article>
+    </section>
+
+    <div class="section-heading">
+        <span class="eyebrow">QUICK ACCESS MODULES</span>
+        <h2>Manage Your <span>Operations.</span></h2>
+    </div>
+
+    <div class="dashboard-modules-grid">
+
+        <article class="management-card">
+            <h3>🏆 Tournaments</h3>
+            <p>Create, edit, search and manage multi-sport tournaments.</p>
+            <a href="tournaments.html">Manage →</a>
+        </article>
+
+        <article class="management-card">
+            <h3>👥 Teams</h3>
+            <p>Register and organize participating teams under tournaments.</p>
+            <a href="teams.html">Manage →</a>
+        </article>
+
+        <article class="management-card">
+            <h3>🏃 Players</h3>
+            <p>Maintain player profiles, jersey numbers and team rosters.</p>
+            <a href="players.html">Manage →</a>
+        </article>
+
+        <article class="management-card">
+            <h3>📅 Fixtures</h3>
+            <p>Schedule matches between teams with dates, times and venues.</p>
+            <a href="fixtures.html">Manage →</a>
+        </article>
+
+        <article class="management-card">
+            <h3>📊 Scores</h3>
+            <p>Enter match scores, update results and assign winners.</p>
+            <a href="scores.html">Manage →</a>
+        </article>
+
+        <article class="management-card">
+            <h3>🥇 Rankings</h3>
+            <p>View automatically calculated tournament standings and points.</p>
+            <a href="rankings.html">View →</a>
+        </article>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

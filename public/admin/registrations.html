@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Registrations | Sportify Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="admin-layout-body bg-admin-registrations">
+
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+        <a href="/index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+        <span class="sidebar-role-tag">Admin Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">📊 Dashboard</a>
+        <a href="/admin/tournaments.html">🏆 Tournaments</a>
+        <a href="/admin/registrations.html" class="active">📝 Team Registrations</a>
+        <a href="/admin/teams.html">👥 Teams &amp; Players</a>
+        <a href="/admin/referees.html">🧑‍⚖️ Referees</a>
+        <a href="/admin/matches.html">📅 Matches &amp; Fixtures</a>
+        <a href="/admin/athletes.html">🧍 Athlete Availability &amp; Conflicts</a>
+        <a href="/admin/recovery.html">🛠 Tournament Recovery Simulator</a>
+        <a href="/admin/scores.html">🎯 Scores &amp; Results</a>
+        <a href="/admin/rankings.html">🥇 Rankings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="/index.html" class="sidebar-public-link">↗ View Public Website</a>
+        <button type="button" class="primary-btn sidebar-logout-btn" onclick="adminLogout()">Logout ↗</button>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="nav-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <div>
+                <span class="eyebrow">MODULE 3</span>
+                <h1>Team Registration Management</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="user-pill" id="adminUsernameBadge">admin</span>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <div class="management-toolbar">
+            <div class="toolbar-filters">
+                <input type="search" id="regSearch" placeholder="Search by reference, team or captain...">
+                <select id="regStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-panel form-panel-wide" id="regDetailPanel" hidden>
+            <h2 id="regDetailHeading">Registration Details</h2>
+            <div id="regDetailBody" class="reg-detail-body"></div>
+            <div class="form-actions">
+                <button type="button" class="primary-btn" id="detailApproveBtn">Approve Team</button>
+                <button type="button" class="table-btn table-btn-delete" id="detailRejectBtn">Reject Team</button>
+                <button type="button" class="secondary-btn" id="closeRegDetailBtn">Close</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Tournament</th>
+                        <th>Team Name</th>
+                        <th>Captain</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminRegTable">
+                    <tr><td colspan="7" class="empty-cell">Loading registrations...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/adminAuth.js"></script>
+<script src="/js/admin/registrations.js"></script>
+</body>
+</html>

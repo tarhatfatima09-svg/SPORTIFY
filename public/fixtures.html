@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixtures | Sportify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="teams.html">Teams</a>
+        <a href="players.html">Players</a>
+        <a href="fixtures.html" class="active">Fixtures</a>
+        <a href="scores.html">Scores</a>
+        <a href="rankings.html">Rankings</a>
+    </nav>
+
+    <div class="nav-actions">
+        <span class="user-pill" id="navUserName">Organizer</span>
+        <button class="primary-btn nav-logout-btn" onclick="logout()">Logout ↗</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+</header>
+
+<main class="section">
+
+    <section class="page-hero hero-bg-fixtures">
+        <div class="page-hero-content">
+            <span class="eyebrow">MATCH SCHEDULING</span>
+            <h1>Plan Every <span>Match.</span></h1>
+            <p>Schedule fixtures between tournament teams with match dates, kickoff times, and official stadium venues.</p>
+        </div>
+    </section>
+
+    <div class="management-toolbar">
+        <div class="toolbar-filters">
+            <input type="search" id="fixtureSearch" placeholder="Search fixtures by team, tournament or venue...">
+            <select id="fixtureTournamentFilter" aria-label="Filter by tournament">
+                <option value="">All Tournaments</option>
+            </select>
+        </div>
+        <button class="primary-btn" id="addFixtureBtn">+ Schedule Match</button>
+    </div>
+
+    <div class="form-panel" id="fixtureFormPanel" hidden>
+        <h2 id="fixtureFormTitle">Schedule New Match</h2>
+
+        <form id="fixtureForm">
+            <div class="form-field">
+                <label for="fixtureTournament">Tournament</label>
+                <select id="fixtureTournament" required>
+                    <option value="">Select Tournament</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="fixtureStatus">Status</label>
+                <select id="fixtureStatus" required>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="team1">Team 1</label>
+                <select id="team1" required>
+                    <option value="">Select Team 1</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="team2">Team 2</label>
+                <select id="team2" required>
+                    <option value="">Select Team 2</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="matchDate">Match Date</label>
+                <input type="date" id="matchDate" required>
+            </div>
+
+            <div class="form-field">
+                <label for="matchTime">Match Time</label>
+                <input type="time" id="matchTime" required>
+            </div>
+
+            <div class="form-field form-field-full">
+                <label for="matchVenue">Venue</label>
+                <input type="text" id="matchVenue" placeholder="Stadium or court name" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn">Save Fixture</button>
+                <button type="button" class="secondary-btn" id="cancelFixtureEdit" hidden>Cancel Edit</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tournament</th>
+                    <th>Team 1</th>
+                    <th>Team 2</th>
+                    <th>Date &amp; Time</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="fixtureTable">
+                <tr>
+                    <td colspan="7" class="empty-cell">Loading fixtures...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/fixtures.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+const express = require("express");
+const { requireAdmin } = require("../middleware/authMiddleware");
+const { getRecoveryOptions, getRecoveryAudits, createRecoveryPlans, approveRecoveryPlan } = require("../controllers/recoveryController");
+const router = express.Router();
+router.use(requireAdmin);
+router.get("/options", getRecoveryOptions);
+router.get("/audits", getRecoveryAudits);
+router.post("/plans", createRecoveryPlans);
+router.post("/apply", approveRecoveryPlan);
+module.exports = router;

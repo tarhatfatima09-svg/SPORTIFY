@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Management | Sportify Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="admin-layout-body bg-admin-tournaments">
+
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+        <a href="/index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+        <span class="sidebar-role-tag">Admin Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">📊 Dashboard</a>
+        <a href="/admin/tournaments.html" class="active">🏆 Tournaments</a>
+        <a href="/admin/registrations.html">📝 Team Registrations</a>
+        <a href="/admin/teams.html">👥 Teams &amp; Players</a>
+        <a href="/admin/referees.html">🧑‍⚖️ Referees</a>
+        <a href="/admin/matches.html">📅 Matches &amp; Fixtures</a>
+        <a href="/admin/athletes.html">🧍 Athlete Availability &amp; Conflicts</a>
+        <a href="/admin/recovery.html">🛠 Tournament Recovery Simulator</a>
+        <a href="/admin/scores.html">🎯 Scores &amp; Results</a>
+        <a href="/admin/rankings.html">🥇 Rankings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="/index.html" class="sidebar-public-link">↗ View Public Website</a>
+        <button type="button" class="primary-btn sidebar-logout-btn" onclick="adminLogout()">Logout ↗</button>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="nav-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <div>
+                <span class="eyebrow">MODULE 2</span>
+                <h1>Tournament Management</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="user-pill" id="adminUsernameBadge">admin</span>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <div class="management-toolbar">
+            <div class="toolbar-filters">
+                <input type="search" id="adminTournSearch" placeholder="Search tournaments...">
+            </div>
+            <button class="primary-btn" id="newTournamentBtn">+ Create Tournament</button>
+        </div>
+
+        <div class="form-panel form-panel-wide" id="adminTournPanel" hidden>
+            <h2 id="adminTournFormTitle">Create Tournament</h2>
+            <form id="adminTournForm">
+                <div class="form-field">
+                    <label for="tName">Tournament Name</label>
+                    <input type="text" id="tName" placeholder="e.g. College Football Tournament" required>
+                </div>
+                <div class="form-field">
+                    <label for="tSport">Sport</label>
+                    <select id="tSport" required>
+                        <option value="Football">Football</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Badminton">Badminton</option>
+                        <option value="Volleyball">Volleyball</option>
+                    </select>
+                </div>
+                <div class="form-field form-field-full">
+                    <label for="tDesc">Description</label>
+                    <input type="text" id="tDesc" placeholder="Short description of rules and overview">
+                </div>
+                <div class="form-field">
+                    <label for="tStart">Start Date</label>
+                    <input type="date" id="tStart" required>
+                </div>
+                <div class="form-field">
+                    <label for="tEnd">End Date</label>
+                    <input type="date" id="tEnd" required>
+                </div>
+                <div class="form-field">
+                    <label for="tVenue">Venue</label>
+                    <input type="text" id="tVenue" placeholder="e.g. College Ground" required>
+                </div>
+                <div class="form-field">
+                    <label for="tDeadline">Registration Deadline</label>
+                    <input type="date" id="tDeadline" required>
+                </div>
+                <div class="form-field">
+                    <label for="tMaxTeams">Max Teams</label>
+                    <input type="number" id="tMaxTeams" min="2" value="8" required>
+                </div>
+                <div class="form-field">
+                    <label for="tFormat">Format</label>
+                    <input type="text" id="tFormat" value="League" required>
+                </div>
+                <div class="form-field">
+                    <label for="tMinPlayers">Min Players / Team</label>
+                    <input type="number" id="tMinPlayers" min="1" value="3" required>
+                </div>
+                <div class="form-field">
+                    <label for="tMaxPlayers">Max Players / Team</label>
+                    <input type="number" id="tMaxPlayers" min="1" value="15" required>
+                </div>
+                <div class="form-field">
+                    <label for="tWinPts">Win Points</label>
+                    <input type="number" id="tWinPts" min="0" value="3" required>
+                </div>
+                <div class="form-field">
+                    <label for="tDrawPts">Draw Points</label>
+                    <input type="number" id="tDrawPts" min="0" value="1" required>
+                </div>
+                <div class="form-field">
+                    <label for="tLossPts">Loss Points</label>
+                    <input type="number" id="tLossPts" min="0" value="0" required>
+                </div>
+                <div class="form-field">
+                    <label for="tStatus">Tournament Status</label>
+                    <select id="tStatus" required>
+                        <option value="Registration Open">Registration Open</option>
+                        <option value="Registration Closed">Registration Closed</option>
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-field form-field-full checkbox-inline">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="tPublished"> Publish tournament to public website
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Tournament</button>
+                    <button type="button" class="secondary-btn" id="cancelTournBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tournament</th>
+                        <th>Dates &amp; Venue</th>
+                        <th>Teams / Limits</th>
+                        <th>Status</th>
+                        <th>Visibility</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTournTable">
+                    <tr><td colspan="6" class="empty-cell">Loading tournaments...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/adminAuth.js"></script>
+<script src="/js/admin/tournaments.js"></script>
+</body>
+</html>

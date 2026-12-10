@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rankings | Sportify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="teams.html">Teams</a>
+        <a href="players.html">Players</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="scores.html">Scores</a>
+        <a href="rankings.html" class="active">Rankings</a>
+    </nav>
+
+    <div class="nav-actions">
+        <span class="user-pill" id="navUserName">Organizer</span>
+        <button class="primary-btn nav-logout-btn" onclick="logout()">Logout ↗</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+</header>
+
+<main class="section">
+
+    <section class="page-hero hero-bg-rankings">
+        <div class="page-hero-content">
+            <span class="eyebrow">TOURNAMENT STANDINGS</span>
+            <h1>The Race to <span>Number One.</span></h1>
+            <p>Automatically calculated points table based on live match results (Win = 3 pts · Draw = 1 pt · Loss = 0 pts).</p>
+        </div>
+    </section>
+
+    <div class="management-toolbar">
+        <div class="toolbar-filters">
+            <select id="rankingTournament" aria-label="Select Tournament for Standings">
+                <option value="">Select Tournament</option>
+            </select>
+        </div>
+    </div>
+
+    <section class="ranking-summary-grid" id="rankingSummary" hidden>
+        <article class="ranking-stat">
+            <span>Current Leader</span>
+            <strong id="rankLeader">TBD</strong>
+        </article>
+        <article class="ranking-stat">
+            <span>Competing Teams</span>
+            <strong id="rankTotalTeams">0</strong>
+        </article>
+        <article class="ranking-stat">
+            <span>Completed Matches</span>
+            <strong id="rankMatchesPlayed">0 / 0</strong>
+        </article>
+    </section>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Team</th>
+                    <th>Played</th>
+                    <th>Won</th>
+                    <th>Lost</th>
+                    <th>Drawn</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody id="rankingTable">
+                <tr>
+                    <td colspan="7" class="empty-cell">Loading standings...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/rankings.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Sportify Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+    .kpi-grid,
+    .sports-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 920px) {
+    .hero,
+    .about-grid,
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 44px 32px;
+    }
+
+    .auth-showcase {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        order: 3;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 11px 14px;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 680px) {
+    .section {
+        padding: 40px 5%;
+    }
+
+    .hero-banner-wrap {
+        margin: 14px 4% 0;
+        border-radius: 24px;
+    }
+
+    .hero {
+        padding: 32px 22px;
+        gap: 28px;
+    }
+
+    .hero-image img {
+        height: 260px;
+    }
+
+    .stats,
+    .kpi-grid,
+    .sports-grid,
+    .dashboard-modules-grid,
+    .ranking-summary-grid,
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .page-hero {
+        padding: 28px 22px;
+        border-radius: 22px;
+    }
+
+    .form-panel {
+        padding: 22px;
+    }
+
+    .form-panel form {
+        grid-template-columns: 1fr;
+    }
+
+    .management-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .management-toolbar input,
+    .management-toolbar select,
+    .management-toolbar button {
+        max-width: none;
+        width: 100%;
+    }
+
+    .user-pill {
+        display: none;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .cta {
+        margin: 30px 4%;
+        padding: 48px 22px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .cards-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kpi-grid-admin {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 920px) {
+    .two-col-grid,
+    .cards-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        left: -280px;
+        z-index: 200;
+        transition: left 0.25s ease;
+    }
+
+    .admin-sidebar.open {
+        left: 0;
+    }
+}
+
+@media (max-width: 680px) {
+    .cards-grid-3,
+    .kpi-grid-admin,
+    .detail-kv-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .player-input-row,
+    .ref-score-form {
+        grid-template-columns: 1fr;
+    }
+
+    .ref-vs-divider {
+        padding-bottom: 0;
+        text-align: center;
+    }
+
+    .admin-topbar,
+    .admin-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

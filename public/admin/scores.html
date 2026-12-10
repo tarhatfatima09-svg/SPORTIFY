@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scores &amp; Results | Sportify Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="admin-layout-body bg-admin-scores">
+
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+        <a href="/index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+        <span class="sidebar-role-tag">Admin Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">📊 Dashboard</a>
+        <a href="/admin/tournaments.html">🏆 Tournaments</a>
+        <a href="/admin/registrations.html">📝 Team Registrations</a>
+        <a href="/admin/teams.html">👥 Teams &amp; Players</a>
+        <a href="/admin/referees.html">🧑‍⚖️ Referees</a>
+        <a href="/admin/matches.html">📅 Matches &amp; Fixtures</a>
+        <a href="/admin/athletes.html">🧍 Athlete Availability &amp; Conflicts</a>
+        <a href="/admin/recovery.html">🛠 Tournament Recovery Simulator</a>
+        <a href="/admin/scores.html" class="active">🎯 Scores &amp; Results</a>
+        <a href="/admin/rankings.html">🥇 Rankings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="/index.html" class="sidebar-public-link">↗ View Public Website</a>
+        <button type="button" class="primary-btn sidebar-logout-btn" onclick="adminLogout()">Logout ↗</button>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="nav-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <div>
+                <span class="eyebrow">MODULE 7</span>
+                <h1>Scores &amp; Results Management</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="user-pill" id="adminUsernameBadge">admin</span>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <div class="form-panel" id="adminScorePanel" hidden>
+            <h2 id="scorePanelTitle">Correct / Update Match Score</h2>
+            <form id="adminScoreForm">
+                <input type="hidden" id="sMatchId">
+                <div class="form-field">
+                    <label for="sTeamA" id="sLabelA">Team A Score</label>
+                    <input type="number" id="sTeamA" min="0" step="1" required>
+                </div>
+                <div class="form-field">
+                    <label for="sTeamB" id="sLabelB">Team B Score</label>
+                    <input type="number" id="sTeamB" min="0" step="1" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save &amp; Recalculate Standings</button>
+                    <button type="button" class="secondary-btn" id="cancelScoreBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Match No.</th>
+                        <th>Tournament</th>
+                        <th>Team A</th>
+                        <th>Team B</th>
+                        <th>Date</th>
+                        <th>Referee</th>
+                        <th>Score</th>
+                        <th>Result</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminScoresTable">
+                    <tr><td colspan="10" class="empty-cell">Loading match scores...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/adminAuth.js"></script>
+<script src="/js/admin/scores.js"></script>
+</body>
+</html>

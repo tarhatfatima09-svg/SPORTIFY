@@ -1,0 +1,35 @@
+{
+  "name": "sports-tournament",
+  "version": "1.0.0",
+  "description": "Sportify - Sports Tournament Management System (Node.js, Express, Supabase PostgreSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "init-db": "node database/initDb.js",
+    "seed-db": "node database/initDb.js --seed",
+    "seed:tournaments": "node database/seedTournaments.js",
+    "import:demo": "node database/importHypotheticalDataset.js",
+    "test": "node tests/runTests.js && node tests/hypotheticalDataset.test.js",
+    "test:dataset": "node tests/hypotheticalDataset.test.js"
+  },
+  "keywords": [
+    "sports",
+    "tournament",
+    "management",
+    "express",
+    "supabase"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

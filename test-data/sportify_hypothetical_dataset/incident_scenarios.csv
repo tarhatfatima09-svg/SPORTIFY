@@ -1,0 +1,5 @@
+scenario_id,incident_type,affected_entity_id,incident_date,incident_time,expected_duration,description
+INC01,Venue unavailable,VEN02,2027-01-14,08:00,8 hours,Main Ground unavailable due to maintenance
+INC02,Referee unavailable,REF01,2027-01-14,08:00,6 hours,Referee reports illness
+INC03,Match delayed,M005,2027-01-14,09:30,2 hours,Opening ceremony running late
+INC04,Team withdrawn,TEAM04,2027-01-14,08:00,N/A,Team withdraws before first match

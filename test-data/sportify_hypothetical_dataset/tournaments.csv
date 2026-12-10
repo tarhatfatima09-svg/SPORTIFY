@@ -1,0 +1,5 @@
+tournament_id,name,sport,start_date,end_date,venue,status
+T001,Reva Inter-College Cricket Cup,Cricket,2027-01-10,2027-01-20,Reva Cricket Ground,Registration Open
+T002,Campus Football League,Football,2027-01-11,2027-01-22,Reva Main Ground,Registration Open
+T003,Inter-College Basketball Challenge,Basketball,2027-01-12,2027-01-21,Indoor Arena,Registration Open
+T004,University Volleyball Championship,Volleyball,2027-01-13,2027-01-23,Volleyball Court,Registration Open

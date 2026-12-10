@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams &amp; Players | Sportify Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="admin-layout-body bg-admin-teams">
+
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-brand">
+        <a href="/index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+        <span class="sidebar-role-tag">Admin Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html">📊 Dashboard</a>
+        <a href="/admin/tournaments.html">🏆 Tournaments</a>
+        <a href="/admin/registrations.html">📝 Team Registrations</a>
+        <a href="/admin/teams.html" class="active">👥 Teams &amp; Players</a>
+        <a href="/admin/referees.html">🧑‍⚖️ Referees</a>
+        <a href="/admin/matches.html">📅 Matches &amp; Fixtures</a>
+        <a href="/admin/athletes.html">🧍 Athlete Availability &amp; Conflicts</a>
+        <a href="/admin/recovery.html">🛠 Tournament Recovery Simulator</a>
+        <a href="/admin/scores.html">🎯 Scores &amp; Results</a>
+        <a href="/admin/rankings.html">🥇 Rankings</a>
+    </nav>
+    <div class="sidebar-footer">
+        <a href="/index.html" class="sidebar-public-link">↗ View Public Website</a>
+        <button type="button" class="primary-btn sidebar-logout-btn" onclick="adminLogout()">Logout ↗</button>
+    </div>
+</aside>
+
+<div class="admin-main">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="nav-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <div>
+                <span class="eyebrow">MODULE 4</span>
+                <h1>Teams &amp; Players Management</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span class="user-pill" id="adminUsernameBadge">admin</span>
+        </div>
+    </header>
+
+    <main class="admin-content">
+        <div class="management-toolbar">
+            <div class="toolbar-filters">
+                <input type="search" id="teamRosterSearch" placeholder="Search approved teams, players or tournaments...">
+            </div>
+        </div>
+
+        <div class="form-panel" id="playerEditPanel" hidden>
+            <h2 id="playerPanelTitle">Add Player to Team</h2>
+            <form id="adminPlayerForm">
+                <input type="hidden" id="pTeamId">
+                <input type="hidden" id="pEditId">
+                <div class="form-field">
+                    <label for="pName">Player Name</label>
+                    <input type="text" id="pName" placeholder="Full player name" required>
+                </div>
+                <div class="form-field">
+                    <label for="pIdentifier">Unique Student / Athlete ID</label>
+                    <input type="text" id="pIdentifier" placeholder="e.g. STU-101" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Player</button>
+                    <button type="button" class="secondary-btn" id="cancelPlayerPanelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="cards-grid-2" id="approvedTeamsGrid">
+            <div class="management-card"><p class="empty-note">Loading approved teams...</p></div>
+        </div>
+    </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/adminAuth.js"></script>
+<script src="/js/admin/teams.js"></script>
+</body>
+</html>

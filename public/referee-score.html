@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referee Score Entry | Sportify</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="referee-page">
+
+<header class="navbar">
+    <a href="/index.html" class="logo">
+        <span class="logo-icon">S.</span> Sportify
+    </a>
+    <span class="status-badge status-info">Official Referee Score Entry</span>
+</header>
+
+<main class="referee-container">
+    <div class="referee-card">
+        <div id="refLoadingState">
+            <span class="eyebrow">VERIFYING MATCH LINK</span>
+            <h1>Loading Match...</h1>
+            <p>Validating your secure single-use referee token.</p>
+        </div>
+
+        <div id="refErrorState" hidden>
+            <span class="status-badge status-danger">Access Denied / Link Invalid</span>
+            <h1>Unable to Open Score Sheet</h1>
+            <p id="refErrorMessage">This referee link is invalid, expired, or has already been used.</p>
+            <a href="/index.html" class="secondary-btn">Return to Public Website →</a>
+        </div>
+
+        <div id="refSuccessState" hidden>
+            <span class="status-badge status-success">Score Recorded</span>
+            <h1>Final Score Submitted Successfully.</h1>
+            <p>Thank you for recording the match result. Standings and public results have been updated automatically.</p>
+            <div class="ref-result-box" id="refSuccessResult"></div>
+            <a href="/tournaments.html" class="primary-btn">View Public Tournaments →</a>
+        </div>
+
+        <div id="refFormState" hidden>
+            <span class="eyebrow" id="refTournamentName">TOURNAMENT</span>
+            <h1 id="refMatchTitle">Match 01</h1>
+            <p class="ref-match-meta" id="refMatchMeta"></p>
+
+            <div id="refSubmitError" class="auth-alert auth-alert-error" hidden></div>
+
+            <form id="refereeScoreForm" class="ref-score-form">
+                <div class="ref-team-score-box">
+                    <label for="refScoreA" id="refLabelTeamA">Team A Score</label>
+                    <input type="number" id="refScoreA" min="0" step="1" placeholder="0" required>
+                </div>
+
+                <div class="ref-vs-divider">VS</div>
+
+                <div class="ref-team-score-box">
+                    <label for="refScoreB" id="refLabelTeamB">Team B Score</label>
+                    <input type="number" id="refScoreB" min="0" step="1" placeholder="0" required>
+                </div>
+
+                <div class="ref-submit-wrap">
+                    <button type="submit" class="primary-btn" id="refSubmitBtn">Submit Final Score</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="/js/refereeScore.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scores | Sportify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="teams.html">Teams</a>
+        <a href="players.html">Players</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="scores.html" class="active">Scores</a>
+        <a href="rankings.html">Rankings</a>
+    </nav>
+
+    <div class="nav-actions">
+        <span class="user-pill" id="navUserName">Organizer</span>
+        <button class="primary-btn nav-logout-btn" onclick="logout()">Logout ↗</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+</header>
+
+<main class="section">
+
+    <section class="page-hero hero-bg-scores">
+        <div class="page-hero-content">
+            <span class="eyebrow">SCORE &amp; RESULT MANAGEMENT</span>
+            <h1>Track Every <span>Victory.</span></h1>
+            <p>Record official match scores, update existing scorelines, and automatically trigger winner and standings calculations.</p>
+        </div>
+    </section>
+
+    <div class="form-panel">
+        <h2>Enter Match Result</h2>
+
+        <form id="scoreForm">
+            <div class="form-field form-field-full">
+                <label for="scoreMatch">Select Match</label>
+                <select id="scoreMatch" required>
+                    <option value="">Select a match</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="score1">Team 1 Score</label>
+                <input type="number" id="score1" min="0" placeholder="0" required>
+            </div>
+
+            <div class="form-field">
+                <label for="score2">Team 2 Score</label>
+                <input type="number" id="score2" min="0" placeholder="0" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn">Save Match Result</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="section-heading">
+        <span class="eyebrow">MATCH HISTORY</span>
+        <h2>Recent <span>Results.</span></h2>
+    </div>
+
+    <div class="management-toolbar">
+        <div class="toolbar-filters">
+            <input type="search" id="scoreSearch" placeholder="Search match results by team or tournament...">
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Match</th>
+                    <th>Team 1 Score</th>
+                    <th>Team 2 Score</th>
+                    <th>Winner</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="scoreTable">
+                <tr>
+                    <td colspan="6" class="empty-cell">Loading match results...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scores.js"></script>
+</body>
+</html>

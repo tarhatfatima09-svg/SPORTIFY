@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players | Sportify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo"><span class="logo-icon">S.</span> Sportify</a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="tournaments.html">Tournaments</a>
+        <a href="teams.html">Teams</a>
+        <a href="players.html" class="active">Players</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="scores.html">Scores</a>
+        <a href="rankings.html">Rankings</a>
+    </nav>
+
+    <div class="nav-actions">
+        <span class="user-pill" id="navUserName">Organizer</span>
+        <button class="primary-btn nav-logout-btn" onclick="logout()">Logout ↗</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+</header>
+
+<main class="section">
+
+    <section class="page-hero hero-bg-players">
+        <div class="page-hero-content">
+            <span class="eyebrow">PLAYER MANAGEMENT</span>
+            <h1>Meet the <span>Players.</span></h1>
+            <p>Maintain complete squad rosters, jersey numbers, and playing roles across all registered teams.</p>
+        </div>
+    </section>
+
+    <div class="management-toolbar">
+        <div class="toolbar-filters">
+            <input type="search" id="playerSearch" placeholder="Search players, teams, roles or jersey #...">
+            <select id="playerTeamFilter" aria-label="Filter by team">
+                <option value="">All Teams</option>
+            </select>
+        </div>
+        <button class="primary-btn" id="addPlayerBtn">+ Add Player</button>
+    </div>
+
+    <div class="form-panel" id="playerFormPanel" hidden>
+        <h2 id="playerFormTitle">Add New Player</h2>
+
+        <form id="playerForm">
+            <div class="form-field">
+                <label for="playerName">Player Name</label>
+                <input type="text" id="playerName" placeholder="Full player name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="playerTeam">Team</label>
+                <select id="playerTeam" required>
+                    <option value="">Select Team</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="jerseyNumber">Jersey Number</label>
+                <input type="number" id="jerseyNumber" min="1" placeholder="e.g. 10" required>
+            </div>
+
+            <div class="form-field">
+                <label for="playerRole">Position / Role</label>
+                <input type="text" id="playerRole" placeholder="e.g. Forward, Bowler, Point Guard">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn">Add Player</button>
+                <button type="button" class="secondary-btn" id="cancelPlayerEdit" hidden>Cancel Edit</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Player Name</th>
+                    <th>Team</th>
+                    <th>Jersey Number</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="playerTable">
+                <tr>
+                    <td colspan="5" class="empty-cell">Loading players...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/players.js"></script>
+
+</body>
+</html>

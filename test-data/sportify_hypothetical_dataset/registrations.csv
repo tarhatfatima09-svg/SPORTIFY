@@ -1,0 +1,9 @@
+registration_id,tournament_id,team_id,status
+REG001,T001,TEAM01,Approved
+REG002,T002,TEAM03,Approved
+REG003,T003,TEAM05,Approved
+REG004,T004,TEAM07,Approved
+REG005,T001,TEAM02,Approved
+REG006,T002,TEAM04,Approved
+REG007,T003,TEAM06,Approved
+REG008,T004,TEAM08,Approved
